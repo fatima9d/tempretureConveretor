@@ -20,7 +20,7 @@ while (attempts < maxAttempts) {
         let choice;
 
         while (true) {
-            choice = prompt("Choose an option:\n1. withdraw\n2.Exit\n" );
+            choice = prompt("Choose an option:\n1.withdraw\n2.Deposit money\n3.Check balance\n4.Exit\n" );
  
             if (choice == "1") {
                 let amount = Number(prompt("Enter amount to withdraw:"));
@@ -36,10 +36,21 @@ while (attempts < maxAttempts) {
                      accountBalance -= amount;
                      console.log(`Withdrawal successful. New balance: $${accountBalance.toFixed(2)}`);
                 }
-            }else if (choice == "2") {
+            }else if(choice == "2"){
+                let amount = Number(prompt("Enter amount to Add to your balance:"));
+
+                // Validate amount
+                if (isNaN(amount) || amount <= 0) {
+                     console.log("Invalid amount.");
+                }
+                else{accountBalance += amount;
+                     console.log(`Amount added successfully. New balance: $${accountBalance.toFixed(2)}`);}
+            }else if(choice == "3"){
+                 console.log("Your current balance is: $",accountBalance.toFixed(2));
+            }else if (choice == "4") {
                  console.log("Thank you for using the ATM. Goodbye!");
                  break; 
-            }
+            }else{console.log("Wrong input try again");}
 
         } 
         break;
