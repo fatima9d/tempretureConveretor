@@ -39,7 +39,7 @@ while (i < products.length) {
     }
 
     // Check Store 3
-    if (price3 < cheapestPrice) {
+    else if (price3 < cheapestPrice) {
         cheapestPrice = price3;
         cheapestStore = "Store 3";
     }
@@ -51,7 +51,7 @@ while (i < products.length) {
         mostExpensivePrice = price2;
     }
 
-    if (price3 > mostExpensivePrice) {
+    else if (price3 > mostExpensivePrice) {
         mostExpensivePrice = price3;
     }
 
@@ -62,6 +62,7 @@ while (i < products.length) {
     totalMostExpensive =
         totalMostExpensive + mostExpensivePrice;
 
+  
     totalOptimal =
         totalOptimal + cheapestPrice;
 
@@ -92,17 +93,17 @@ while (i < products.length) {
     console.log("");
 
     // Add product to shopping recommendation
-    if (cheapestStore === "Store 1") {
+    if (cheapestStore == "Store 1") {
         store1Shopping =
             store1Shopping + products[i] + ", ";
     }
 
-    if (cheapestStore === "Store 2") {
+    else if (cheapestStore == "Store 2") {
         store2Shopping =
             store2Shopping + products[i] + ", ";
     }
 
-    if (cheapestStore === "Store 3") {
+    else if (cheapestStore == "Store 3") {
         store3Shopping =
             store3Shopping + products[i] + ", ";
     }
@@ -134,19 +135,19 @@ console.log(
 console.log("");
 console.log("🎯 Recommended Shopping Plan:");
 
-if (store1Shopping === "") {
+if (store1Shopping == "") {
     console.log("Store 1: None");
 } else {
     console.log("Store 1: " + store1Shopping);
 }
 
-if (store2Shopping === "") {
+if (store2Shopping == "") {
     console.log("Store 2: None");
 } else {
     console.log("Store 2: " + store2Shopping);
 }
 
-if (store3Shopping === "") {
+if (store3Shopping == "") {
     console.log("Store 3: None");
 } else {
     console.log("Store 3: " + store3Shopping);
