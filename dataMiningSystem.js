@@ -32,11 +32,7 @@ for (let i = 0; i < salesData.length; i++) {
     let price = sale[4];
 
     // Check for invalid/corrupted data
-    if (
-        sale.length !== 5 ||
-        month === "INVALID" ||
-        region === ""
-    ) {
+    if ( sale.length !== 5 ||  month === "INVALID" || region === "" ) {
         if (region === "") {
             console.log(
                 `Entry ${i + 1}: [${month}, ${region}, ${product}, ${quantity}, ${price}] ❌ Skipping (missing region - continue)`
@@ -51,6 +47,7 @@ for (let i = 0; i < salesData.length; i++) {
     }
 
     // Valid entry
+    
     console.log(`Entry ${i + 1}: [${month}, ${region}, ${product}, ${quantity}, ${price}] ✅ Valid`);
 
     validSales.push(sale);
