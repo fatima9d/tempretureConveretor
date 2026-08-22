@@ -39,11 +39,11 @@ for (let i = 0; i < salesData.length; i++) {
     ) {
         if (region === "") {
             console.log(
-                `Entry ${i + 1}: ${JSON.stringify(sale)} ❌ Skipping (missing region - continue)`
+                `Entry ${i + 1}: [${month}, ${region}, ${product}, ${quantity}, ${price}] ❌ Skipping (missing region - continue)`
             );
         } else {
             console.log(
-                `Entry ${i + 1}: ${JSON.stringify(sale)} ❌ Skipping invalid entry (continue)`
+                `Entry ${i + 1}: [${month}, ${region}, ${product}] ❌ Skipping invalid entry (continue)`
             );
         }
 
@@ -51,9 +51,7 @@ for (let i = 0; i < salesData.length; i++) {
     }
 
     // Valid entry
-    console.log(
-        `Entry ${i + 1}: ${JSON.stringify(sale)} ✅ Valid`
-    );
+    console.log(`Entry ${i + 1}: [${month}, ${region}, ${product}, ${quantity}, ${price}] ✅ Valid`);
 
     validSales.push(sale);
 
@@ -122,35 +120,22 @@ for (let i = 0; i < regions.length; i++) {
 console.log("\n🎯 TARGET ANALYSIS:");
 console.log(`Searching for sales > $${target.toLocaleString()}...`);
 
-for (let i = 0; i < regions.length; i++) {
+for (let i = 0; i < validSales.length; i++) {
 
-    let currentRegion = regions[i];
+    let sale = validSales[i];
 
-    let regionTotal = 0;
+    let month = sale[0];
+    let region = sale[1];
+    let product = sale[2];
+    let quantity = sale[3];
+    let price = sale[4];
 
-    for (let j = 0; j < validSales.length; j++) {
+    let revenue = quantity * price;
 
-        let sale = validSales[j];
-
-        let month = sale[0];
-        let region = sale[1];
-        let product = sale[2];
-        let quantity = sale[3];
-        let price = sale[4];
-
-        if (region === currentRegion) {
-
-            let revenue = quantity * price;
-
-            regionTotal += revenue;
-        }
-    }
-
-    // Target reached
-    if (regionTotal > target) {
+    if (revenue > target) {
 
         console.log(
-            `🟩 FOUND: ${currentRegion} Region - ${products[0] === "Phones" ? "Phones" : "Sales"} exceeded target ($${regionTotal.toFixed(2)})`
+            `🟩 FOUND: ${region} Region - ${product} exceeded target ($${revenue.toFixed(2)})`
         );
 
         console.log(
